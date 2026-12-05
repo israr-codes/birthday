@@ -2,6 +2,11 @@ const stageElements = Array.from(document.querySelectorAll(".screen[data-stage]"
 const stageIds = stageElements.map((stage) => stage.dataset.stage);
 const particles = document.getElementById("particles");
 const giftButton = document.getElementById("giftButton");
+const backgroundMusic = document.getElementById("backgroundMusic");
+const musicToggle = document.getElementById("musicToggle");
+const musicStatus = document.getElementById("musicStatus");
+const playingMusicIcon = document.querySelector(".music-toggle__icon--playing");
+const pausedMusicIcon = document.querySelector(".music-toggle__icon--paused");
 const pinContent = document.querySelector(".pin-content");
 const pinDisplay = document.getElementById("pinDisplay");
 const pinMessage = document.getElementById("pinMessage");
@@ -17,9 +22,11 @@ const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
 const lightboxCaption = document.getElementById("lightboxCaption");
 
-if (stageElements.length !== 8 || !particles || !giftButton || !keypad || !lightbox || !document.getElementById("restartButton")) {
+if (stageElements.length !== 8 || !particles || !giftButton || !backgroundMusic || !musicToggle || !musicStatus || !playingMusicIcon || !pausedMusicIcon || !keypad || !lightbox || !document.getElementById("restartButton")) {
     throw new Error("The birthday experience is missing required page elements.");
 }
+
+backgroundMusic.volume = 0.4;
 
 let activeStage = "gift";
 let enteredPin = "";
@@ -89,6 +96,25 @@ function showStage(stageId) {
     }
 }
 
+function updateMusicToggle() {
+    const isPlaying = !backgroundMusic.paused && !backgroundMusic.ended;
+    playingMusicIcon.hidden = !isPlaying;
+    pausedMusicIcon.hidden = isPlaying;
+    musicToggle.setAttribute("aria-label", isPlaying ? "Pause background music" : "Play background music");
+    musicToggle.setAttribute("aria-pressed", String(isPlaying));
+    musicToggle.title = isPlaying ? "Pause background music" : "Play background music";
+    musicToggle.classList.toggle("is-playing", isPlaying);
+}
+
+function requestMusicPlayback() {
+    musicStatus.textContent = "";
+    backgroundMusic.play().catch(() => {
+        musicStatus.textContent = "Music could not start. Check that music/birthday-song.mp3 is a playable audio file, then try again.";
+        musicToggle.title = "Check that music/birthday-song.mp3 is a playable audio file.";
+        updateMusicToggle();
+    });
+}
+
 function startFinalHearts() {
     window.clearTimeout(finalHeartsTimer);
     document.getElementById("finalHeartsOverlay")?.remove();
@@ -120,6 +146,22 @@ function startFinalHearts() {
         finalHeartsTimer = 0;
     }, 2000);
 }
+
+backgroundMusic.addEventListener("play", updateMusicToggle);
+backgroundMusic.addEventListener("pause", updateMusicToggle);
+backgroundMusic.addEventListener("error", () => {
+    musicStatus.textContent = "Music could not load. Check that music/birthday-song.mp3 is a playable audio file.";
+    musicToggle.title = "Music could not load. Check music/birthday-song.mp3.";
+    updateMusicToggle();
+});
+
+musicToggle.addEventListener("click", () => {
+    if (backgroundMusic.paused || backgroundMusic.ended) {
+        requestMusicPlayback();
+    } else {
+        backgroundMusic.pause();
+    }
+});
 
 function updatePinDisplay() {
     const dots = pinDisplay.querySelectorAll(".pin-dot");
@@ -206,6 +248,7 @@ giftButton.addEventListener("click", () => {
     if (giftPending) {
         return;
     }
+    requestMusicPlayback();
     giftPending = true;
     giftButton.classList.add("is-opening");
     window.setTimeout(() => {

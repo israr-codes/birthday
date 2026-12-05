@@ -44,6 +44,63 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
+.music-toggle {
+    position: fixed;
+    z-index: 20;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #e8c47c7a;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #28172ddd, #120e18ee);
+    box-shadow: 0 5px 20px #0006, inset 0 1px #ffffff12;
+    color: var(--gold-bright);
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    touch-action: manipulation;
+}
+
+.music-toggle:hover {
+    border-color: var(--gold-bright);
+    box-shadow: 0 5px 24px #dcae5140, inset 0 1px #ffffff18;
+    transform: translateY(-2px);
+}
+
+.music-toggle.is-playing {
+    box-shadow: 0 0 18px #e8c47c35, inset 0 1px #ffffff18;
+}
+
+.music-toggle__icon {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.music-toggle__icon circle {
+    fill: currentColor;
+    stroke: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
 .ambient {
     position: fixed;
     z-index: 0;
