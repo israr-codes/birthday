@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#09070d">
+    <meta name="description" content="A birthday surprise made with love for Fatima.">
+    <title>A Birthday Surprise for Fatima</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="ambient" aria-hidden="true">
+        <div class="ambient__glow"></div>
+        <div id="particles" class="particles"></div>
+    </div>
+
+    <main id="experience">
+        <section class="screen screen--intro active" id="giftScreen" data-stage="gift" aria-labelledby="giftTitle">
+            <div class="content intro-content">
+                <p class="eyebrow"><span class="eyebrow__line"></span>A LITTLE MAGIC, JUST FOR YOU<span class="eyebrow__line"></span></p>
+                <h1 id="giftTitle">A surprise <em>awaits</em> you</h1>
+                <p class="subtitle">A little world of memories, made with love.</p>
+                <button class="gift-button" id="giftButton" type="button" aria-label="Open your birthday gift">
+                    <span class="gift-halo" aria-hidden="true"></span>
+                    <span class="gift-box" aria-hidden="true">
+                        <span class="gift-box__lid"></span>
+                        <span class="gift-box__bow"></span>
+                        <span class="gift-box__body"><span class="gift-box__ribbon"></span></span>
+                    </span>
+                    <span class="gift-spark gift-spark--one" aria-hidden="true">✦</span>
+                    <span class="gift-spark gift-spark--two" aria-hidden="true">✧</span>
+                </button>
+                <p class="instruction">Tap the gift to begin <span aria-hidden="true">✦</span></p>
+            </div>
+            <span class="corner-note" aria-hidden="true">FOR FATIMA, WITH LOVE</span>
+        </section>
+
+        <section class="screen" id="pinScreen" data-stage="pin" aria-labelledby="pinTitle" aria-hidden="true">
+            <div class="content pin-content">
+                <button class="back-button" type="button" data-back="gift" aria-label="Go back to the gift introduction"><span aria-hidden="true">←</span> Back</button>
+                <div class="lock-emblem" aria-hidden="true"><span>✦</span></div>
+                <p class="eyebrow">A LITTLE SECRET</p>
+                <h1 id="pinTitle">Only for <em>you</em></h1>
+                <p class="subtitle">Enter the special date to unlock your surprise.</p>
+                <div class="pin-display" id="pinDisplay" role="img" aria-label="Four digit PIN, none entered">
+                    <span class="pin-dot" aria-hidden="true"></span>
+                    <span class="pin-dot" aria-hidden="true"></span>
+                    <span class="pin-dot" aria-hidden="true"></span>
+                    <span class="pin-dot" aria-hidden="true"></span>
+                    <span class="pin-celebration" aria-hidden="true">
+                        <span>♥</span><span>✦</span><span>✧</span><span>♥</span>
+                    </span>
+                </div>
+                <div class="keypad" id="keypad" aria-label="Numeric keypad">
+                    <button class="key" type="button" data-number="1" aria-label="1">1</button>
+                    <button class="key" type="button" data-number="2" aria-label="2">2</button>
+                    <button class="key" type="button" data-number="3" aria-label="3">3</button>
+                    <button class="key" type="button" data-number="4" aria-label="4">4</button>
+                    <button class="key" type="button" data-number="5" aria-label="5">5</button>
+                    <button class="key" type="button" data-number="6" aria-label="6">6</button>
+                    <button class="key" type="button" data-number="7" aria-label="7">7</button>
+                    <button class="key" type="button" data-number="8" aria-label="8">8</button>
+                    <button class="key" type="button" data-number="9" aria-label="9">9</button>
+                    <button class="key key--utility" type="button" data-action="clear" aria-label="Clear PIN">C</button>
+                    <button class="key" type="button" data-number="0" aria-label="0">0</button>
+                    <button class="key key--utility" type="button" data-action="delete" aria-label="Delete last digit">⌫</button>
+                </div>
+                <p class="pin-message" id="pinMessage" aria-live="polite">Your surprise is waiting.</p>
+                <p class="keyboard-hint">You can also use your keyboard</p>
+            </div>
+        </section>
+
+        <section class="screen" id="celebrationScreen" data-stage="celebration" aria-labelledby="celebrationTitle" aria-hidden="true">
+            <div class="confetti-field" aria-hidden="true"></div>
+            <div class="content celebration-content">
+                <button class="back-button" type="button" data-back="pin" aria-label="Go back to the secret PIN"><span aria-hidden="true">←</span> Back</button>
+                <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
+                <h1 id="celebrationTitle">Happy birthday,<br><em>Fatima</em></h1>
+                <p class="subtitle">May your day be wrapped in joy, wonder, and all the love you deserve.</p>
+                <div class="birthday-scene">
+                    <span class="balloon balloon--one" aria-hidden="true"></span>
+                    <span class="balloon balloon--two" aria-hidden="true"></span>
+                    <span class="balloon balloon--three" aria-hidden="true"></span>
+                    <button class="cake" id="cakeButton" type="button" aria-label="Make a birthday wish">
+                        <span class="cake__candles"><i></i><i></i><i></i></span>
+                        <span class="cake__top"></span>
+                        <span class="cake__tier cake__tier--top"></span>
+                        <span class="cake__tier cake__tier--bottom"></span>
+                        <span class="cake__plate"></span>
+                    </button>
+                    <div class="cake-effects" aria-hidden="true">
+                        <span class="cake-heart">♥</span>
+                        <span class="cake-heart">♥</span>
+                        <span class="cake-heart">♥</span>
+                        <span class="cake-heart">♥</span>
+                        <span class="cake-sparkle">✦</span>
+                        <span class="cake-sparkle">✧</span>
+                        <span class="cake-sparkle">✦</span>
+                        <span class="cake-sparkle">✧</span>
+                        <span class="cake-sparkle">✦</span>
+                        <span class="cake-sparkle">✧</span>
+                    </div>
+                    <p class="wish-prompt" id="wishPrompt" aria-live="polite">Tap the cake and make a wish</p>
+                </div>
+                <button class="primary-button" type="button" data-next="photoOne">Continue the celebration <span aria-hidden="true">→</span></button>
+            </div>
+        </section>
+
+        <section class="screen" id="photoOneScreen" data-stage="photoOne" aria-labelledby="photoOneTitle" aria-hidden="true">
+            <div class="content photo-content">
+                <button class="back-button" type="button" data-back="celebration" aria-label="Go back to the birthday celebration"><span aria-hidden="true">←</span> Back</button>
+                <p class="eyebrow">A MOMENT TO KEEP</p>
+                <h1 id="photoOneTitle">Your smile, <em>your magic</em></h1>
+                <div class="portrait-frame portrait-frame--one">
+                    <div class="portrait-frame__inner"><img src="images/memories/photo-one.png" alt="Replaceable photo placeholder for Fatima's first birthday surprise"></div>
+                    <span class="frame-caption">A little light in every room</span>
+                </div>
+                <p class="photo-copy">Somehow, the simplest moments become the ones we hold closest. This one is here to remind you how lovely you make the world around you.</p>
+                <button class="primary-button" type="button" data-next="photoTwo">One more memory <span aria-hidden="true">→</span></button>
+            </div>
+        </section>
+
+        <section class="screen" id="photoTwoScreen" data-stage="photoTwo" aria-labelledby="photoTwoTitle" aria-hidden="true">
+            <div class="content photo-content photo-content--second">
+                <button class="back-button" type="button" data-back="photoOne" aria-label="Go back to the first photo"><span aria-hidden="true">←</span> Back</button>
+                <p class="eyebrow">A MEMORY, JUST OURS</p>
+                <h1 id="photoTwoTitle">Little things, <em>big feelings</em></h1>
+                <div class="portrait-frame portrait-frame--two">
+                    <div class="portrait-frame__inner"><img src="images/memories/photo-two.gif" alt="Replaceable photo placeholder for a special memory with Fatima"></div>
+                    <span class="frame-caption">A day worth remembering</span>
+                </div>
+                <p class="photo-copy">The best memories don't need a grand occasion. They're made of laughter, warmth, and being exactly where you want to be.</p>
+                <button class="primary-button" type="button" data-next="gallery">Visit the memory gallery <span aria-hidden="true">→</span></button>
+            </div>
+        </section>
+
+        <section class="screen" id="galleryScreen" data-stage="gallery" aria-labelledby="galleryTitle" aria-hidden="true">
+            <div class="content gallery-content">
+                <button class="back-button" type="button" data-back="photoTwo" aria-label="Go back to the second photo"><span aria-hidden="true">←</span> Back</button>
+                <p class="eyebrow">A FEW FAVORITE MOMENTS</p>
+                <h1 id="galleryTitle">Collected <em>with love</em></h1>
+                <p class="subtitle">Tap a photograph to see it up close.</p>
+                <div class="gallery-grid">
+                    <button class="memory-card memory-card--one" type="button" data-image="images/memories/memory-one.svg" data-caption="The golden-hour kind of day" aria-label="View: The golden-hour kind of day">
+                        <img src="images/memories/memory-one.png" alt="Photo placeholder: a golden-hour memory"><span>The golden-hour kind of day</span>
+                    </button>
+                    <button class="memory-card memory-card--two" type="button" data-image="images/memories/memory-two.svg" data-caption="Laughter that stays with you" aria-label="View: Laughter that stays with you">
+                        <img src="images/memories/memory-two.png" alt="Photo placeholder: a joyful memory"><span>Laughter that stays with you</span>
+                    </button>
+                    <button class="memory-card memory-card--three" type="button" data-image="images/memories/memory-three.svg" data-caption="A little pause, a lot of peace" aria-label="View: A little pause, a lot of peace">
+                        <img src="images/memories/memory-three.png" alt="Photo placeholder: a peaceful memory"><span>A little pause, a lot of peace</span>
+                    </button>
+                    <button class="memory-card memory-card--four" type="button" data-image="images/memories/memory-four.svg" data-caption="A favorite moment, always" aria-label="View: A favorite moment, always">
+                        <img src="images/memories/memory-four.png" alt="Photo placeholder: a favorite memory"><span>A favorite moment, always</span>
+                    </button>
+                </div>
+                <button class="primary-button" type="button" data-next="envelope">There is a letter for you <span aria-hidden="true">→</span></button>
+            </div>
+        </section>
+
+        <section class="screen" id="envelopeScreen" data-stage="envelope" aria-labelledby="envelopeTitle" aria-hidden="true">
+            <div class="content envelope-content">
+                <button class="back-button" type="button" data-back="gallery" aria-label="Go back to the memories gallery"><span aria-hidden="true">←</span> Back</button>
+                <p class="eyebrow">SEALED WITH LOVE</p>
+                <h1 id="envelopeTitle">A note from <em>the heart</em></h1>
+                <p class="subtitle">There are a few words I wanted you to have.</p>
+                <button class="envelope" id="envelopeButton" type="button" aria-expanded="false" aria-controls="envelopeLetter">
+                    <span class="envelope__letter" aria-hidden="true">For Fatima <span>♥</span></span>
+                    <span class="envelope__back" aria-hidden="true"></span>
+                    <span class="envelope__flap" aria-hidden="true"></span>
+                    <span class="envelope__front" aria-hidden="true"></span>
+                    <span class="envelope__seal" aria-hidden="true">F</span>
+                </button>
+                <div class="envelope-letter" id="envelopeLetter" aria-live="polite">
+                    <p>Every beautiful story has a moment that makes you stop and smile. You have given me so many of those.</p>
+                    <p>Open your heart to all the joy this year has waiting for you.</p>
+                    <span>With all my love</span>
+                </div>
+                <p class="envelope-hint" id="envelopeHint">Tap the envelope to open your letter</p>
+                <button class="primary-button" id="envelopeContinue" type="button" data-next="finalLetter" disabled>Read your final message <span aria-hidden="true">→</span></button>
+            </div>
+        </section>
+
+        <section class="screen screen--final" id="finalScreen" data-stage="finalLetter" aria-labelledby="finalTitle" aria-hidden="true">
+            <div class="heart-field" aria-hidden="true"><span>♡</span><span>✦</span><span>♡</span><span>✧</span><span>♡</span><span>✦</span></div>
+            <div class="content final-content">
+                <button class="back-button" type="button" data-back="envelope" aria-label="Go back to the letter"><span aria-hidden="true">←</span> Back</button>
+                <p class="eyebrow">ONE LAST THING</p>
+                <div class="final-card">
+                    <span class="final-card__ornament" aria-hidden="true">✦</span>
+                    <p class="final-card__salutation">Dearest Fatima,</p>
+                    <h1 id="finalTitle">May this year bring you <em>everything beautiful.</em></h1>
+                    <p>May you find new reasons to laugh, quiet moments that feel like home, and people who love you as generously as you love them.</p>
+                    <p>Thank you for being wonderfully, unmistakably you. The world is brighter with you in it, and I hope today reminds you just how cherished you are.</p>
+                    <p class="final-card__wish">Happy birthday, with all my heart.</p>
+                    <p class="signature">Always yours <span aria-hidden="true">♥</span></p>
+                </div>
+                <p class="final-note">A little surprise, made just for you.</p>
+                <button class="text-button" id="restartButton" type="button">Experience it again <span aria-hidden="true">↻</span></button>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+        <button class="lightbox__close" type="button" aria-label="Close photo">×</button>
+        <img id="lightboxImage" alt="">
+        <p id="lightboxCaption"></p>
+    </dialog>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
